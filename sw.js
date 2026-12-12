@@ -1,5 +1,5 @@
 // Service worker: keeps the whole guide available offline
-var CACHE = 'nich-bread-v1';
+var CACHE = 'nich-bread-v2';
 var CORE = [
   '.',
   'index.html',
