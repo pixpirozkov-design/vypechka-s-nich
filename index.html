@@ -447,6 +447,38 @@ if ('serviceWorker' in navigator) {
 </script>
 </head>
 <body>
+<div id="nichGate" style="position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483647;background:linear-gradient(160deg,#241a12,#3a2a1c 60%,#241a12);display:flex;align-items:center;justify-content:center;padding:20px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">
+<div style="background:#faf6ef;border-radius:18px;padding:28px 24px;max-width:340px;width:100%;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.45)">
+<div style="font-size:44px;line-height:1">🍞</div>
+<div style="font-size:20px;font-weight:700;color:#3a2a1c;margin:10px 0 4px">Выпечка с Нич</div>
+<div style="font-size:14px;color:#7a6a58;margin-bottom:16px">Этот гайд защищён паролем</div>
+<input id="nichGatePw" type="password" inputmode="numeric" autocomplete="off" placeholder="Пароль" style="width:100%;box-sizing:border-box;padding:12px 14px;font-size:16px;border:2px solid #d8c9b4;border-radius:10px;outline:none;text-align:center;letter-spacing:2px">
+<button id="nichGateBtn" style="width:100%;margin-top:10px;padding:12px;font-size:16px;font-weight:600;color:#fff;background:#b06a2c;border:none;border-radius:10px;cursor:pointer">Войти</button>
+<div id="nichGateErr" style="display:none;margin-top:10px;font-size:13px;color:#b03a2e">Неверный пароль. Попробуй ещё раз.</div>
+</div>
+</div>
+<script>
+(function(){
+var H='***';
+var ov=document.getElementById('nichGate');
+function done(){try{document.documentElement.style.overflow='';}catch(e){}if(ov&&ov.parentNode)ov.parentNode.removeChild(ov);}
+try{if(localStorage.getItem('nichGuideOk')===H){done();return;}}catch(e){}
+try{document.documentElement.style.overflow='hidden';}catch(e){}
+var pw=document.getElementById('nichGatePw'),btn=document.getElementById('nichGateBtn'),err=document.getElementById('nichGateErr');
+function go(){
+var v=pw.value;
+if(!v){err.style.display='block';err.textContent='Введи пароль.';return;}
+crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)).then(function(b){
+var hx=Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('');
+if(hx===H){try{localStorage.setItem('nichGuideOk',H);}catch(e){}done();}
+else{err.style.display='block';pw.value='';pw.focus();}
+}).catch(function(){err.style.display='block';err.textContent='Ошибка браузера, обнови страницу.';});
+}
+btn.addEventListener('click',go);
+pw.addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+setTimeout(function(){try{pw.focus();}catch(e){}},100);
+})();
+</script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs>
